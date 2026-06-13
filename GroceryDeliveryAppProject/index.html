@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MartGo | Premium Grocery Delivery Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="home-page" class="app-page active">
+        <div class="sticky-header">
+            <div class="delivery-badge">
+                <i class="fas fa-bolt" style="color: #eccc68;"></i>
+                <span>Delivery in 10 MINS</span>
+            </div>
+            <div class="address-text">Home - Thiruvanmiyur, Chennai ▾</div>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search 'milk', 'apple' or 'biscuits'..." onkeyup="searchGrocery()">
+            </div>
+        </div>
+
+        <div class="swiper banner-swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide promo-banner green-gradient">
+                    <div>
+                        <h2>50% OFF</h2>
+                        <p>On Fresh Vegetables & Fruits</p>
+                    </div>
+                    <i class="fas fa-carrot banner-icon"></i>
+                </div>
+                <div class="swiper-slide promo-banner orange-gradient">
+                    <div>
+                        <h2>Craving Snacks?</h2>
+                        <p>Get up to 30% off on Munchies</p>
+                    </div>
+                    <i class="fas fa-cookie-bite banner-icon"></i>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="section-heading">Shop by Category</h3>
+        <div class="swiper category-swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide cat-item" onclick="filterGroceries('all')">
+                    <div class="img-circle circle-all"><i class="fas fa-border-all"></i></div>
+                    <span>All Items</span>
+                </div>
+                <div class="swiper-slide cat-item" onclick="filterGroceries('Fruits & Veggies')">
+                    <div class="img-circle circle-veg"><i class="fas fa-apple-whole"></i></div>
+                    <span>Fresh Produce</span>
+                </div>
+                <div class="swiper-slide cat-item" onclick="filterGroceries('Dairy & Eggs')">
+                    <div class="img-circle circle-dairy"><i class="fas fa-cheese"></i></div>
+                    <span>Dairy & Eggs</span>
+                </div>
+                <div class="swiper-slide cat-item" onclick="filterGroceries('Snacks & Drinks')">
+                    <div class="img-circle circle-snacks"><i class="fas fa-ice-cream"></i></div>
+                    <span>Munchies</span>
+                </div>
+                <div class="swiper-slide cat-item" onclick="filterGroceries('Household')">
+                    <div class="img-circle circle-house"><i class="fas fa-soap"></i></div>
+                    <span>Cleaning</span>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider-line">
+
+        <h3 class="section-heading">Popular Items Collection</h3>
+        <div class="product-grid" id="product-grid-container">
+            </div>
+    </div>
+
+    <div id="product-detail-page" class="app-page">
+        <div class="page-header">
+            <button class="back-link-btn" onclick="navigateTo('home-page')"><i class="fas fa-chevron-left"></i> Back</button>
+        </div>
+        <div class="detailed-layout" id="detailed-product-container">
+            </div>
+    </div>
+
+    <div id="checkout-page" class="app-page">
+        <div class="page-header">
+            <button class="back-link-btn" onclick="navigateTo('home-page')"><i class="fas fa-chevron-left"></i> Home</button>
+            <h2 style="margin-top: 10px; font-size: 20px;">Review Basket Items</h2>
+        </div>
+        <div class="checkout-body">
+            <div class="bill-card" id="checkout-items-list">
+                </div>
+
+            <div class="bill-details-card">
+                <h4 style="margin-bottom: 10px;">Bill Details</h4>
+                <div class="bill-row"><span>Item Total</span><span id="bill-subtotal">₹0</span></div>
+                <div class="bill-row"><span>Handling & Delivery Charge</span><span style="color: #2ed573; font-weight: bold;">FREE</span></div>
+                <hr style="border: 0.5px solid #eee; margin: 10px 0;">
+                <div class="bill-row"><strong>Grand Total</strong><strong id="bill-grandtotal" style="color: var(--mart-green); font-size: 16px;">₹0</strong></div>
+            </div>
+
+            <div class="delivery-address-banner">
+                <i class="fas fa-home"></i>
+                <div>
+                    <p><strong>Delivering to Student Address</strong></p>
+                    <p>Ambi Portfolio Project Block, Thiruvanmiyur, Chennai</p>
+                </div>
+            </div>
+
+            <button class="final-order-btn" onclick="checkoutCompletedAlert()">Confirm & Pay Instantly</button>
+        </div>
+    </div>
+
+    <div class="floating-cart-strip" id="cart-indicator-strip" onclick="navigateTo('checkout-page')">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <i class="fas fa-shopping-bag" style="font-size: 18px;"></i>
+            <div>
+                <p id="strip-count" style="font-weight: 700; font-size: 13px;">0 ITEMS</p>
+                <p id="strip-price" style="font-size: 11px; opacity: 0.9;">₹0 total cost value</p>
+            </div>
+        </div>
+        <button class="next-view-btn">View Cart <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
